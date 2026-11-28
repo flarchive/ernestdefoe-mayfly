@@ -1,0 +1,88 @@
+{
+    "name": "ernestdefoe/mayfly",
+    "description": "Disappearing messages for Flarum's Messages: a timer for each conversation, counted from sending or from reading, with a live countdown and a fade-out.",
+    "keywords": ["flarum", "flarum-extension", "messages", "private messages", "disappearing messages", "ephemeral", "privacy"],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ernest Defoe",
+            "email": "ernestdefoe@gmail.com"
+        }
+    ],
+    "homepage": "https://github.com/ernestdefoe/mayfly",
+    "support": {
+        "issues": "https://github.com/ernestdefoe/mayfly/issues",
+        "source": "https://github.com/ernestdefoe/mayfly"
+    },
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://buymeacoffee.com/ernestdefoe"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.0",
+        "flarum/messages": "^2.0"
+    },
+    "suggest": {
+        "flarum/realtime": "Messages fade out on every open screen the moment they expire, without waiting for the next check.",
+        "ernestdefoe/rosetta": "Translations of an expired message are deleted with it.",
+        "ernestdefoe/ai-helper": "Bug reports Claude_Bot logged from an expired message are deleted with it."
+    },
+    "autoload": {
+        "psr-4": {
+            "ErnestDefoe\\Mayfly\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErnestDefoe\\Mayfly\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Mayfly",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-hourglass-half",
+                "backgroundColor": "#3b4a6b",
+                "color": "#fff"
+            },
+            "optional-dependencies": [
+                "flarum/realtime",
+                "ernestdefoe/rosetta",
+                "ernestdefoe/ai-helper"
+            ]
+        }
+    },
+    "require-dev": {
+        "flarum/phpstan": "^2.0",
+        "flarum/realtime": "^2.0",
+        "flarum/testing": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0"
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": "phpstan analyse"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": false
+        }
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true
+}

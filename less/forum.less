@@ -1,0 +1,208 @@
+// Every colour comes from Flarum's own custom properties, so themes, the coloured header and dark mode
+// all carry through. Link-like text is prefixed with html:not(#x-hi) to win over themes that recolour links.
+
+@mayfly-fade: 700ms; // FADE_MS in js/src/forum/leaving.ts
+
+// The clock on a message.
+.Mayfly-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted-color);
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+
+  .icon {
+    font-size: 11px;
+  }
+
+  &--final {
+    color: var(--text-color);
+    font-weight: 600;
+  }
+}
+
+.Mayfly-ring {
+  width: 14px;
+  height: 14px;
+  transform: rotate(-90deg);
+
+  circle {
+    fill: none;
+    stroke-width: 3;
+  }
+
+  &-track {
+    stroke: var(--control-bg);
+  }
+
+  &-fill {
+    stroke: var(--primary-color);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+  }
+}
+
+// The fade-and-shrink as a message's time runs out. Its height is measured as it starts
+// (--mayfly-height), so the messages below close the gap smoothly.
+.MessageStream-item.Mayfly-leaving {
+  overflow: hidden;
+  pointer-events: none;
+  animation: mayfly-leave @mayfly-fade cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes mayfly-leave {
+  0% {
+    opacity: 1;
+    max-height: var(--mayfly-height, 400px);
+    transform: none;
+    filter: none;
+  }
+  45% {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 0;
+    max-height: 0;
+    transform: scale(0.96);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .MessageStream-item.Mayfly-leaving {
+    animation: none;
+    display: none;
+  }
+
+  .Mayfly-ring-fill {
+    transition: none;
+  }
+}
+
+// "Messages disappear 1 day after they're read."
+.Mayfly-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  background: var(--control-bg);
+  color: var(--control-color);
+  font-size: 13px;
+  line-height: 1.4;
+
+  &-icon {
+    flex-shrink: 0;
+    color: var(--control-color);
+  }
+
+  &-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 6px;
+  }
+
+  &-note {
+    color: var(--muted-color);
+  }
+}
+
+html:not(#x-hi) .Mayfly-banner .Mayfly-banner-change {
+  flex-shrink: 0;
+  padding: 0;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+// "Ana set messages to disappear 1 day after they're read."
+.Mayfly-event {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 0 16px;
+  color: var(--muted-color);
+  font-size: 13px;
+  text-align: center;
+
+  .icon {
+    flex-shrink: 0;
+  }
+}
+
+// The conversation list.
+.Mayfly-listIcon {
+  margin-right: 5px;
+  color: var(--muted-color);
+  font-size: 11px;
+}
+
+.Mayfly-preview--empty {
+  color: var(--muted-color);
+  font-style: italic;
+}
+
+// The timer dialog.
+.Mayfly-modal {
+  .Mayfly-choices {
+    border: 0;
+    margin: 0 0 16px;
+    padding: 0;
+
+    legend {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+  }
+
+  .Mayfly-intro {
+    margin-bottom: 24px;
+  }
+
+  .Mayfly-choice {
+    display: flex;
+    font-weight: normal;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    color: var(--text-color);
+    cursor: pointer;
+
+    input {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    > span {
+      min-width: 0;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    &--mode .helpText {
+      display: block;
+      margin: 2px 0 0;
+      font-weight: normal;
+    }
+  }
+
+  .Mayfly-honesty {
+    margin-bottom: 16px;
+  }
+}
